@@ -1,4 +1,4 @@
-
+import { useCart } from "../context/CartContext";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -6,14 +6,13 @@ import {
   MapPin,
   Star,
   CheckCircle2,
-  CalendarDays,
 } from "lucide-react";
 import { hotels } from "../data/hotels";
 
 function HotelDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-
+  const { addToCart } = useCart();
   const hotel = hotels.find((item) => item.id === Number(id));
   const [nights, setNights] = useState(1);
 
@@ -115,10 +114,13 @@ function HotelDetails() {
             </div>
 
             <button
-              className="reserve-button"
-              onClick={() => alert("Booking cart coming in Commit 6!")}
+                className="reserve-button"
+                onClick={() => {
+                    addToCart(hotel);
+                    navigate("/cart");
+                }}
             >
-              Reserve this stay
+                Reserve this stay
             </button>
 
             <p className="booking-note">
