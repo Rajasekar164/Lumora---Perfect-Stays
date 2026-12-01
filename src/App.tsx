@@ -1,5 +1,7 @@
 
 import { useMemo, useState } from "react";
+import { Routes, Route, useNavigate } from "react-router-dom";
+
 import {
   Search,
   MapPin,
@@ -19,6 +21,8 @@ import {
 } from "lucide-react";
 
 import { hotels } from "./data/hotels";
+import HotelDetails from "./pages/HotelDetails";
+import NotFound from "./pages/NotFound";
 import "./App.css";
 
 const categories = [
@@ -30,7 +34,9 @@ const categories = [
   "Budget",
 ];
 
-function App() {
+function HomePage() {
+  const navigate = useNavigate();
+
   const [destination, setDestination] = useState("");
   const [category, setCategory] = useState("All stays");
   const [minPrice, setMinPrice] = useState(1500);
@@ -80,7 +86,9 @@ function App() {
 
       default:
         results.sort(
-          (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+          (a, b) =>
+            Number(Boolean(b.featured)) -
+            Number(Boolean(a.featured))
         );
     }
 
@@ -121,12 +129,18 @@ function App() {
         </a>
 
         <nav className={mobileMenu ? "nav-links open" : "nav-links"}>
-          <a className="active" href="#home" onClick={() => setMobileMenu(false)}>
+          <a
+            className="active"
+            href="#home"
+            onClick={() => setMobileMenu(false)}
+          >
             Discover
           </a>
+
           <a href="#hotels" onClick={() => setMobileMenu(false)}>
             Explore stays
           </a>
+
           <a href="#why-lumora" onClick={() => setMobileMenu(false)}>
             Why Lumora
           </a>
@@ -197,7 +211,9 @@ function App() {
                 <input
                   id="destination"
                   value={destination}
-                  onChange={(event) => setDestination(event.target.value)}
+                  onChange={(event) =>
+                    setDestination(event.target.value)
+                  }
                   placeholder="Where would you like to go?"
                 />
               </div>
@@ -259,6 +275,7 @@ function App() {
             <div className="filter-panel advanced-filters">
               <div className="filter-heading">
                 <h3>Refine your search</h3>
+
                 <button
                   className="close-filter"
                   onClick={() => setShowFilters(false)}
@@ -272,6 +289,7 @@ function App() {
                 <label>
                   Minimum price: ₹{minPrice.toLocaleString("en-IN")}
                 </label>
+
                 <input
                   type="range"
                   min="1500"
@@ -289,6 +307,7 @@ function App() {
                 <label>
                   Maximum price: ₹{maxPrice.toLocaleString("en-IN")}
                 </label>
+
                 <input
                   type="range"
                   min="1500"
@@ -302,13 +321,16 @@ function App() {
                 />
               </div>
 
-              <button className="clear-filter-button" onClick={clearFilters}>
+              <button
+                className="clear-filter-button"
+                onClick={clearFilters}
+              >
                 Clear all filters
               </button>
             </div>
           )}
 
-          {/* Categories and Sorting */}
+          {/* Categories */}
           <div className="category-row">
             {categories.map((item) => (
               <button
@@ -323,6 +345,7 @@ function App() {
             ))}
           </div>
 
+          {/* Sorting */}
           <div className="listing-toolbar">
             <span className="result-count">
               Showing <strong>{filteredHotels.length}</strong> of{" "}
@@ -332,6 +355,7 @@ function App() {
             <div className="sort-control">
               <ArrowUpDown size={16} />
               <label htmlFor="sort-hotels">Sort by</label>
+
               <select
                 id="sort-hotels"
                 value={sortBy}
@@ -359,7 +383,9 @@ function App() {
                   />
 
                   {hotel.featured && (
-                    <span className="featured-label">GUEST FAVOURITE</span>
+                    <span className="featured-label">
+                      GUEST FAVOURITE
+                    </span>
                   )}
 
                   <button
@@ -415,9 +441,7 @@ function App() {
                     </div>
 
                     <button
-                      onClick={() =>
-                        alert(`${hotel.name} selected! Hotel details coming soon.`)
-                      }
+                      onClick={() => navigate(`/hotels/${hotel.id}`)}
                       className="view-button"
                     >
                       View stay <ArrowRight size={15} />
@@ -433,7 +457,9 @@ function App() {
             <div className="empty-state">
               <Search size={28} />
               <h3>No stays found</h3>
-              <p>Try another destination or adjust your filters.</p>
+              <p>
+                Try another destination or adjust your filters.
+              </p>
               <button onClick={clearFilters}>Clear filters</button>
             </div>
           )}
@@ -491,6 +517,17 @@ function App() {
         <span>© 2026 LUMORA. Discover somewhere wonderful.</span>
       </footer>
     </div>
+  );
+}
+
+// Application routes
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/hotels/:id" element={<HotelDetails />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 

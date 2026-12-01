@@ -392,3 +392,277 @@
     flex: 1;
   }
 }
+
+/* HOTEL DETAILS PAGE */
+
+.hotel-details-page {
+  min-height: 100vh;
+  background: #F8F4F1;
+  color: #332D35;
+}
+
+.details-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 7%;
+  background: #21182B;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: #F8F4F1;
+  cursor: pointer;
+}
+
+.details-brand {
+  color: #C99B88;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+}
+
+.details-container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 24px 70px;
+}
+
+.details-breadcrumb {
+  margin-bottom: 22px;
+  color: #A88E9E;
+  font-size: 13px;
+}
+
+.details-image-wrapper {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.details-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details-category {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: #21182B;
+  color: #F8F4F1;
+}
+
+.details-content {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 45px;
+  margin-top: 35px;
+}
+
+.details-location,
+.details-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #A88E9E;
+}
+
+.details-main h1 {
+  margin: 12px 0;
+  color: #21182B;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+}
+
+.details-rating {
+  color: #C99B88;
+}
+
+.details-rating span {
+  color: #A88E9E;
+}
+
+.details-no-rating {
+  color: #A88E9E;
+}
+
+.details-divider {
+  height: 1px;
+  margin: 25px 0;
+  background: #EADBD6;
+}
+
+.details-main h2 {
+  margin-bottom: 14px;
+  color: #21182B;
+  font-family: "Playfair Display", serif;
+}
+
+.details-description {
+  line-height: 1.8;
+  color: #6D626D;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6D626D;
+}
+
+.amenity-item svg {
+  color: #C99B88;
+  flex-shrink: 0;
+}
+
+.booking-card {
+  align-self: start;
+  padding: 25px;
+  border: 1px solid #EADBD6;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 30px #21182B0D;
+}
+
+.booking-label {
+  color: #A88E9E;
+}
+
+.booking-card h2 {
+  margin: 10px 0;
+  color: #21182B;
+  font-size: 27px;
+}
+
+.booking-card h2 span {
+  font-size: 14px;
+  font-weight: 400;
+  color: #A88E9E;
+}
+
+.nights-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid #EADBD6;
+  border-radius: 8px;
+}
+
+.nights-control button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: #F8F4F1;
+  color: #21182B;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.nights-control button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.booking-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.booking-total strong {
+  color: #21182B;
+}
+
+.reserve-button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #21182B;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.reserve-button:hover {
+  background: #332D35;
+}
+
+.booking-note {
+  margin-top: 12px;
+  text-align: center;
+  color: #A88E9E;
+  font-size: 12px;
+}
+
+.details-not-found {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #F8F4F1;
+  color: #21182B;
+  text-align: center;
+}
+
+.details-not-found button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #21182B;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .details-content {
+    grid-template-columns: 1fr;
+  }
+
+  .details-image-wrapper {
+    height: 280px;
+  }
+
+  .details-main h1 {
+    font-size: 30px;
+  }
+
+  .booking-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .details-container {
+    padding: 25px 16px 50px;
+  }
+
+  .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-image-wrapper {
+    height: 230px;
+  }
+}
