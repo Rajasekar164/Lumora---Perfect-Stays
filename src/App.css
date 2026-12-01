@@ -1097,3 +1097,447 @@
     padding: 18px;
   }
 }
+
+/* PAYMENT PAGE */
+
+.payment-page {
+  min-height: 100vh;
+  background: #F8F4F1;
+  color: #332D35;
+}
+
+.payment-container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 50px 24px 80px;
+}
+
+.payment-heading {
+  margin-bottom: 35px;
+}
+
+.payment-heading h1 {
+  margin: 12px 0;
+  color: #21182B;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+}
+
+.payment-heading h1 em {
+  color: #C99B88;
+}
+
+.payment-heading p {
+  color: #A88E9E;
+}
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  align-items: start;
+  gap: 30px;
+}
+
+.payment-method-section,
+.payment-summary {
+  padding: 28px;
+  border: 1px solid #EADBD6;
+  border-radius: 12px;
+  background: white;
+}
+
+.payment-method-section h2,
+.payment-summary h2 {
+  margin-bottom: 22px;
+  color: #21182B;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #EADBD6;
+  border-radius: 8px;
+  background: white;
+  color: #332D35;
+  cursor: pointer;
+}
+
+.payment-option.selected {
+  border: 1px solid #C99B88;
+  background: #F8F4F1;
+  color: #21182B;
+}
+
+.payment-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-fields label {
+  margin-top: 8px;
+  color: #332D35;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment-fields input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #EADBD6;
+  border-radius: 7px;
+  outline: none;
+  background: #F8F4F1;
+  color: #332D35;
+  font: inherit;
+}
+
+.payment-fields input:focus {
+  border-color: #C99B88;
+}
+
+.payment-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.payment-card-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-submit-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #21182B;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.payment-submit-button:hover {
+  background: #332D35;
+}
+
+.payment-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: #A88E9E;
+  font-size: 12px;
+}
+
+.payment-summary-item {
+  display: flex;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.payment-summary-item img {
+  width: 105px;
+  height: 95px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.payment-summary-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.payment-summary-item strong {
+  color: #21182B;
+  font-size: 14px;
+}
+
+.payment-summary-item p {
+  color: #A88E9E;
+  font-size: 13px;
+}
+
+.payment-summary-item span {
+  color: #332D35;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .payment-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .payment-container {
+    padding: 35px 16px 60px;
+  }
+
+  .payment-heading h1 {
+    font-size: 30px;
+  }
+
+  .payment-method-section,
+  .payment-summary {
+    padding: 20px;
+  }
+
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-card-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* BOOKING CONFIRMATION */
+
+.confirmation-page {
+  min-height: 100vh;
+  background: #F8F4F1;
+  color: #332D35;
+}
+
+.confirmation-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 50px 24px 80px;
+}
+
+.confirmation-success {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.confirmation-success > svg {
+  color: #C99B88;
+  margin-bottom: 15px;
+}
+
+.confirmation-success > span {
+  display: block;
+  color: #A88E9E;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.confirmation-success h1 {
+  margin: 14px 0;
+  color: #21182B;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+}
+
+.confirmation-success h1 em {
+  color: #C99B88;
+}
+
+.confirmation-success p {
+  color: #A88E9E;
+  line-height: 1.7;
+}
+
+.confirmation-card {
+  padding: 28px;
+  border: 1px solid #EADBD6;
+  border-radius: 12px;
+  background: white;
+}
+
+.confirmation-booking-id {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.confirmation-booking-id span:first-child {
+  color: #A88E9E;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.confirmation-booking-id h2 {
+  margin-top: 7px;
+  color: #21182B;
+  letter-spacing: 2px;
+}
+
+.confirmed-badge {
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #E9F4EC;
+  color: #39754B;
+  font-size: 12px;
+}
+
+.confirmation-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.confirmation-info > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #A88E9E;
+  font-size: 13px;
+}
+
+.confirmation-info svg {
+  color: #C99B88;
+}
+
+.confirmation-section-title {
+  margin-bottom: 20px;
+  color: #21182B;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+}
+
+.confirmation-hotel {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.confirmation-hotel img {
+  width: 110px;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.confirmation-hotel h3 {
+  color: #21182B;
+  font-size: 15px;
+}
+
+.confirmation-hotel p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0;
+  color: #A88E9E;
+  font-size: 12px;
+}
+
+.confirmation-hotel span {
+  color: #A88E9E;
+  font-size: 12px;
+}
+
+.confirmation-hotel strong {
+  color: #21182B;
+  font-size: 14px;
+}
+
+.confirmation-traveller {
+  padding: 14px 0;
+  border-bottom: 1px solid #EADBD6;
+}
+
+.confirmation-traveller strong {
+  color: #21182B;
+  font-size: 14px;
+}
+
+.confirmation-traveller p {
+  margin-top: 5px;
+  color: #A88E9E;
+  font-size: 13px;
+}
+
+.confirmation-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.confirmation-total > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirmation-total span {
+  color: #A88E9E;
+  font-size: 13px;
+}
+
+.confirmation-total strong {
+  color: #21182B;
+}
+
+.confirmation-demo-note {
+  margin-top: 25px;
+  color: #A88E9E;
+  font-size: 12px;
+  text-align: center;
+}
+
+.confirmation-home-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 8px;
+  background: #21182B;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .confirmation-container {
+    padding: 35px 16px 60px;
+  }
+
+  .confirmation-success h1 {
+    font-size: 30px;
+  }
+
+  .confirmation-card {
+    padding: 18px;
+  }
+
+  .confirmation-hotel {
+    grid-template-columns: 85px 1fr;
+  }
+
+  .confirmation-hotel img {
+    width: 85px;
+    height: 80px;
+  }
+
+  .confirmation-hotel strong {
+    grid-column: 2;
+  }
+
+  .confirmation-total {
+    flex-direction: column;
+  }
+}

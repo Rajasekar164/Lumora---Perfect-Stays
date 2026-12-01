@@ -21,6 +21,7 @@ type CartContextType = {
   updateNights: (hotelId: number, nights: number) => void;
   totalPrice: number;
   cartCount: number;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -81,6 +82,11 @@ export function CartProvider({ children }: CartProviderProps) {
     );
   };
 
+  // Clear entire cart
+  const clearCart = () => {
+    setCart([]);
+  };
+
   // Calculate total price
   const totalPrice = cart.reduce(
     (total, item) => total + item.hotel.price * item.nights,
@@ -99,6 +105,7 @@ export function CartProvider({ children }: CartProviderProps) {
         updateNights,
         totalPrice,
         cartCount,
+        clearCart,
       }}
     >
       {children}

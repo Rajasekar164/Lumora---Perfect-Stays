@@ -2,6 +2,9 @@ import Cart from "./pages/Cart";
 import { useMemo, useState } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import TravellerCheckout from "./pages/TravellerCheckout";
+import Payment from "./pages/Payment";
+import Confirmation from "./pages/Confirmation";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import {
   Search,
@@ -522,13 +525,43 @@ function HomePage() {
 }
 
 // Application routes
+
 function App() {
   return (
     <Routes>
-      <Route path="/checkout/travellers"element={<TravellerCheckout />}/>
-      <Route path="/cart" element={<Cart />} />
       <Route path="/" element={<HomePage />} />
+
       <Route path="/hotels/:id" element={<HotelDetails />} />
+
+      <Route path="/cart" element={<Cart />} />
+
+      <Route
+        path="/checkout/travellers"
+        element={
+          <ProtectedRoute requireCart>
+            <TravellerCheckout />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/checkout/payment"
+        element={
+          <ProtectedRoute requireCart requireTravellers>
+            <Payment />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/confirmation"
+        element={
+          <ProtectedRoute requireBooking>
+            <Confirmation />
+          </ProtectedRoute>
+        }
+      />
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
