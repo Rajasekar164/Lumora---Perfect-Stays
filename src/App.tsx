@@ -5,6 +5,7 @@ import TravellerCheckout from "./pages/TravellerCheckout";
 import Payment from "./pages/Payment";
 import Confirmation from "./pages/Confirmation";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { useCart } from "./context/CartContext";
 
 import {
   Search,
@@ -22,6 +23,7 @@ import {
   ChevronDown,
   X,
   ArrowUpDown,
+  ShoppingBag,
 } from "lucide-react";
 
 import { hotels } from "./data/hotels";
@@ -40,7 +42,7 @@ const categories = [
 
 function HomePage() {
   const navigate = useNavigate();
-
+  const { cartCount } = useCart();
   const [destination, setDestination] = useState("");
   const [category, setCategory] = useState("All stays");
   const [minPrice, setMinPrice] = useState(1500);
@@ -151,6 +153,22 @@ function HomePage() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            className="cart-link"
+            onClick={() => {
+              navigate("/cart");
+              setMobileMenu(false);
+            }}
+            aria-label={`Open cart with ${cartCount} items`}
+          >
+            <ShoppingBag size={18} />
+            <span>Cart</span>
+
+            {cartCount > 0 && (
+              <span className="cart-count">{cartCount}</span>
+            )}
+          </button>
+
           <button className="favorites-link" onClick={scrollToHotels}>
             <Heart size={17} />
             <span>Saved ({favorites.length})</span>
