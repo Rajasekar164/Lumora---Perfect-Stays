@@ -14,6 +14,8 @@ import {
   Headphones,
   SlidersHorizontal,
   ChevronDown,
+  X,
+  ArrowUpDown,
 } from "lucide-react";
 
 import { hotels } from "./data/hotels";
@@ -31,26 +33,59 @@ const categories = [
 function App() {
   const [destination, setDestination] = useState("");
   const [category, setCategory] = useState("All stays");
+  const [minPrice, setMinPrice] = useState(1500);
   const [maxPrice, setMaxPrice] = useState(12000);
+  const [sortBy, setSortBy] = useState("recommended");
   const [showFilters, setShowFilters] = useState(false);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
 
-  // Filter hotels by destination, category and price
+  // Search, filter and sort hotels
   const filteredHotels = useMemo(() => {
-    return hotels.filter((hotel) => {
-      const matchesDestination = `${hotel.city} ${hotel.name} ${hotel.location}`
-        .toLowerCase()
-        .includes(destination.toLowerCase());
+    const results = hotels.filter((hotel) => {
+      const searchText =
+        `${hotel.name} ${hotel.city} ${hotel.location}`.toLowerCase();
+
+      const matchesDestination = searchText.includes(
+        destination.trim().toLowerCase()
+      );
 
       const matchesCategory =
         category === "All stays" || hotel.category === category;
 
-      const matchesPrice = hotel.price <= maxPrice;
+      const matchesPrice =
+        hotel.price >= minPrice && hotel.price <= maxPrice;
 
       return matchesDestination && matchesCategory && matchesPrice;
     });
-  }, [destination, category, maxPrice]);
+
+    switch (sortBy) {
+      case "price-low":
+        results.sort((a, b) => a.price - b.price);
+        break;
+
+      case "price-high":
+        results.sort((a, b) => b.price - a.price);
+        break;
+
+      case "rating":
+        results.sort(
+          (a, b) => (b.rating ?? 0) - (a.rating ?? 0)
+        );
+        break;
+
+      case "name":
+        results.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+
+      default:
+        results.sort(
+          (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+        );
+    }
+
+    return results;
+  }, [destination, category, minPrice, maxPrice, sortBy]);
 
   // Toggle favourite hotels
   const toggleFavorite = (id: number) => {
@@ -61,11 +96,13 @@ function App() {
     );
   };
 
-  // Clear all filters
+  // Reset all filters
   const clearFilters = () => {
     setDestination("");
     setCategory("All stays");
+    setMinPrice(1500);
     setMaxPrice(12000);
+    setSortBy("recommended");
   };
 
   const scrollToHotels = () => {
@@ -96,14 +133,7 @@ function App() {
         </nav>
 
         <div className="nav-actions">
-          <button
-            className="favorites-link"
-            onClick={() => {
-              setDestination("");
-              setCategory("All stays");
-              scrollToHotels();
-            }}
-          >
+          <button className="favorites-link" onClick={scrollToHotels}>
             <Heart size={17} />
             <span>Saved ({favorites.length})</span>
           </button>
@@ -124,7 +154,7 @@ function App() {
       </header>
 
       <main>
-        {/* Hero Section */}
+        {/* Hero */}
         <section className="hero" id="home">
           <div className="hero-image" />
 
@@ -156,7 +186,7 @@ function App() {
           </div>
         </section>
 
-        {/* Search Section */}
+        {/* Search */}
         <section className="search-section">
           <div className="search-card">
             <div className="search-field destination-field">
@@ -164,7 +194,6 @@ function App() {
 
               <div>
                 <label htmlFor="destination">DESTINATION</label>
-
                 <input
                   id="destination"
                   value={destination}
@@ -225,29 +254,61 @@ function App() {
             </button>
           </div>
 
-          {/* Price Filter */}
+          {/* Advanced Filters */}
           {showFilters && (
-            <div className="filter-panel">
-              <label htmlFor="price">
-                Maximum price per night: ₹
-                {maxPrice.toLocaleString("en-IN")}
-              </label>
+            <div className="filter-panel advanced-filters">
+              <div className="filter-heading">
+                <h3>Refine your search</h3>
+                <button
+                  className="close-filter"
+                  onClick={() => setShowFilters(false)}
+                  aria-label="Close filters"
+                >
+                  <X size={18} />
+                </button>
+              </div>
 
-              <input
-                id="price"
-                type="range"
-                min="1500"
-                max="12000"
-                step="500"
-                value={maxPrice}
-                onChange={(event) =>
-                  setMaxPrice(Number(event.target.value))
-                }
-              />
+              <div className="price-filter">
+                <label>
+                  Minimum price: ₹{minPrice.toLocaleString("en-IN")}
+                </label>
+                <input
+                  type="range"
+                  min="1500"
+                  max="12000"
+                  step="500"
+                  value={minPrice}
+                  onChange={(event) => {
+                    const value = Number(event.target.value);
+                    setMinPrice(Math.min(value, maxPrice));
+                  }}
+                />
+              </div>
+
+              <div className="price-filter">
+                <label>
+                  Maximum price: ₹{maxPrice.toLocaleString("en-IN")}
+                </label>
+                <input
+                  type="range"
+                  min="1500"
+                  max="12000"
+                  step="500"
+                  value={maxPrice}
+                  onChange={(event) => {
+                    const value = Number(event.target.value);
+                    setMaxPrice(Math.max(value, minPrice));
+                  }}
+                />
+              </div>
+
+              <button className="clear-filter-button" onClick={clearFilters}>
+                Clear all filters
+              </button>
             </div>
           )}
 
-          {/* Category Filters */}
+          {/* Categories and Sorting */}
           <div className="category-row">
             {categories.map((item) => (
               <button
@@ -260,10 +321,29 @@ function App() {
                 {item}
               </button>
             ))}
+          </div>
 
+          <div className="listing-toolbar">
             <span className="result-count">
-              {filteredHotels.length} stays found
+              Showing <strong>{filteredHotels.length}</strong> of{" "}
+              <strong>{hotels.length}</strong> stays
             </span>
+
+            <div className="sort-control">
+              <ArrowUpDown size={16} />
+              <label htmlFor="sort-hotels">Sort by</label>
+              <select
+                id="sort-hotels"
+                value={sortBy}
+                onChange={(event) => setSortBy(event.target.value)}
+              >
+                <option value="recommended">Recommended</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="name">Hotel Name</option>
+              </select>
+            </div>
           </div>
 
           {/* Hotel Cards */}
@@ -279,9 +359,7 @@ function App() {
                   />
 
                   {hotel.featured && (
-                    <span className="featured-label">
-                      GUEST FAVOURITE
-                    </span>
+                    <span className="featured-label">GUEST FAVOURITE</span>
                   )}
 
                   <button
@@ -338,9 +416,7 @@ function App() {
 
                     <button
                       onClick={() =>
-                        alert(
-                          `${hotel.name} selected! Hotel details will be available soon.`
-                        )
+                        alert(`${hotel.name} selected! Hotel details coming soon.`)
                       }
                       className="view-button"
                     >
@@ -352,20 +428,13 @@ function App() {
             ))}
           </div>
 
-          {/* Empty State */}
+          {/* No Results */}
           {filteredHotels.length === 0 && (
             <div className="empty-state">
               <Search size={28} />
-
               <h3>No stays found</h3>
-
-              <p>
-                Try another destination or adjust your filters.
-              </p>
-
-              <button onClick={clearFilters}>
-                Clear filters
-              </button>
+              <p>Try another destination or adjust your filters.</p>
+              <button onClick={clearFilters}>Clear filters</button>
             </div>
           )}
         </section>
@@ -419,9 +488,7 @@ function App() {
 
         <p>Find a stay worth remembering.</p>
 
-        <span>
-          © 2026 LUMORA. Discover somewhere wonderful.
-        </span>
+        <span>© 2026 LUMORA. Discover somewhere wonderful.</span>
       </footer>
     </div>
   );
