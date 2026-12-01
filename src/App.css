@@ -935,3 +935,165 @@
     font-size: 17px;
   }
 }
+
+/* TRAVELLER CHECKOUT */
+
+.traveller-page {
+  min-height: 100vh;
+  background: #F8F4F1;
+  color: #332D35;
+}
+
+.traveller-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 50px 24px 80px;
+}
+
+.traveller-heading {
+  margin-bottom: 30px;
+}
+
+.traveller-heading h1 {
+  margin: 12px 0;
+  color: #21182B;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+}
+
+.traveller-heading h1 em {
+  color: #C99B88;
+}
+
+.traveller-heading p {
+  color: #A88E9E;
+}
+
+.traveller-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.traveller-card {
+  padding: 25px;
+  border: 1px solid #EADBD6;
+  border-radius: 12px;
+  background: white;
+}
+
+.traveller-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.traveller-card-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #21182B;
+}
+
+.traveller-card-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+}
+
+.remove-traveller {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #A36E6E;
+  cursor: pointer;
+}
+
+.traveller-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.traveller-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.traveller-field label {
+  color: #332D35;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.traveller-field input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #EADBD6;
+  border-radius: 7px;
+  outline: none;
+  background: #F8F4F1;
+  color: #332D35;
+  font: inherit;
+}
+
+.traveller-field input:focus {
+  border-color: #C99B88;
+}
+
+.traveller-field input[aria-invalid="true"] {
+  border-color: #B45A5A;
+}
+
+.field-error {
+  color: #B45A5A;
+  font-size: 12px;
+}
+
+.add-traveller-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px dashed #C99B88;
+  border-radius: 8px;
+  background: transparent;
+  color: #332D35;
+  cursor: pointer;
+}
+
+.traveller-submit-button {
+  padding: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #21182B;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.traveller-submit-button:hover {
+  background: #332D35;
+}
+
+@media (max-width: 600px) {
+  .traveller-container {
+    padding: 35px 16px 60px;
+  }
+
+  .traveller-heading h1 {
+    font-size: 30px;
+  }
+
+  .traveller-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .traveller-card {
+    padding: 18px;
+  }
+}

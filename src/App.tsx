@@ -1,6 +1,7 @@
 import Cart from "./pages/Cart";
 import { useMemo, useState } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
+import TravellerCheckout from "./pages/TravellerCheckout";
 
 import {
   Search,
@@ -524,6 +525,7 @@ function HomePage() {
 function App() {
   return (
     <Routes>
+      <Route path="/checkout/travellers"element={<TravellerCheckout />}/>
       <Route path="/cart" element={<Cart />} />
       <Route path="/" element={<HomePage />} />
       <Route path="/hotels/:id" element={<HotelDetails />} />
